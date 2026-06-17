@@ -8,6 +8,8 @@ import Reveal from "@/components/site/Reveal";
 import { client } from "@/lib/sanity";
 import { urlFor } from "@/lib/image";
 
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: "Journal — Hisham & Associates",
   description:

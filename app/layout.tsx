@@ -14,6 +14,9 @@ const geistMono = Geist_Mono({
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    "https://hisham-one.vercel.app"
+  ),
   title: "Hisham & Associates — Advocates & Legal Counsel",
   description:
     "A premier chambers offering trusted legal counsel across litigation, corporate advisory and dispute resolution in India.",
@@ -21,7 +24,7 @@ export const metadata: Metadata = {
     title: "Hisham & Associates — Advocates & Legal Counsel",
     description:
       "Trusted legal counsel across litigation, corporate advisory and dispute resolution.",
-    siteName: "Rajvanshi & Associates",
+    siteName: "Hisham & Associates",
     type: "website",
   },
   twitter: {

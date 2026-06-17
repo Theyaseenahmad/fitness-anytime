@@ -68,17 +68,24 @@ export default function Page() {
 
       {/* TRUST / STATS */}
       <section className="border-y border-border bg-card/40">
-        <div className="container-x py-16 md:py-20 grid grid-cols-2 lg:grid-cols-4 gap-10 md:gap-6">
-          {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.05}>
-              <div className="text-center md:text-left">
-                <div className="font-serif text-5xl md:text-6xl text-gold leading-none">{s.value}</div>
-                <div className="mt-3 text-[0.7rem] tracking-[0.22em] uppercase text-muted-foreground">{s.label}</div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+  <div className="container-x py-16 md:py-20">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
+      {stats.map((s, i) => (
+        <Reveal key={s.label} delay={i * 0.05}>
+          <div className="flex flex-col items-center text-center">
+            <div className="font-serif text-5xl md:text-6xl text-gold leading-none">
+              {s.value}
+            </div>
+
+            <div className="mt-3 text-[0.7rem] tracking-[0.22em] uppercase text-muted-foreground">
+              {s.label}
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* ABOUT PREVIEW */}
       <section className="py-24 md:py-36">

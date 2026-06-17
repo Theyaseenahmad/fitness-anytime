@@ -15,12 +15,55 @@ import PageHero from "@/components/site/PageHero";
 import Reveal from "@/components/site/Reveal";
 
 export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
 
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
+  const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        phone: "",
+        area: "",
+        message: "",
+      });
+
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  
+
+  const onSubmit = async (e: FormEvent) => {
+  e.preventDefault();
+
+  try {
+    setLoading(true);
+
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formData),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Something went wrong");
+    }
+
     setSubmitted(true);
-  };
+
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      area: "",
+      message: "",
+    });
+  } catch (error) {
+    console.error(error);
+    alert("Failed to submit enquiry.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <>
@@ -148,30 +191,57 @@ export default function ContactPage() {
                         required
                         type="text"
                         className={inputCls}
+                        value={formData.name}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            name: e.target.value,
+                          })
+                        }
                       />
                     </Field>
 
                     <Field label="Phone" required>
-                      <input
+                     <input
                         required
                         type="tel"
                         className={inputCls}
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            phone: e.target.value,
+                          })
+                        }
                       />
                     </Field>
                   </div>
 
                   <Field label="Email" required>
                     <input
-                      required
-                      type="email"
-                      className={inputCls}
-                    />
+                        required
+                        type="email"
+                        className={inputCls}
+                        value={formData.email}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            email: e.target.value,
+                          })
+                        }
+                      />
                   </Field>
 
                   <Field label="Area of Concern">
-                    <select
-                      className={inputCls}
-                      defaultValue=""
+                   <select
+                      className="w-full btn-gold btn-gold-hover border-0 border-b border-border focus:border-gold outline-none py-3 text-sm text-foreground placeholder:text-muted-foreground transition-colors"
+                      value={formData.area}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          area: e.target.value,
+                        })
+                      }
                     >
                       <option value="" disabled>
                         Select a practice area
@@ -186,7 +256,7 @@ export default function ContactPage() {
                         "Consumer Matters",
                         "Other",
                       ].map((option) => (
-                        <option key={option}>
+                        <option key={option} value={option}>
                           {option}
                         </option>
                       ))}
@@ -198,19 +268,28 @@ export default function ContactPage() {
                     required
                   >
                     <textarea
-                      required
-                      rows={5}
-                      className={inputCls}
-                      placeholder="Please share the nature of your matter in confidence."
-                    />
+                        required
+                        rows={5}
+                        className={inputCls}
+                        placeholder="Please share the nature of your matter in confidence."
+                        value={formData.message}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            message: e.target.value,
+                          })
+                        }
+                      />
                   </Field>
 
                   <button
                     type="submit"
-                    className="btn-gold btn-gold-hover"
+                    disabled={loading}
+                    className="btn-gold btn-gold-hover disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Submit Enquiry
-                    <ArrowRight size={14} />
+                    {loading ? "Submitting..." : "Submit Enquiry"}
+
+                    {!loading && <ArrowRight size={14} />}
                   </button>
 
                   <p className="text-xs text-muted-foreground leading-relaxed">

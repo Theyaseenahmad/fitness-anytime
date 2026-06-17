@@ -14,6 +14,31 @@ export const metadata: Metadata = {
     "Notes, commentary and reflections from the chambers on Indian law, jurisprudence and practice.",
 };
 
+export type Post = {
+  _id: string;
+
+  title: string;
+
+  slug: string;
+
+  excerpt: string | null;
+
+  publishedAt: string;
+
+  author: {
+    _ref: string;
+    _type: "reference";
+  };
+
+  mainImage: {
+    _type: "image";
+    asset: {
+      _ref: string;
+      _type: "reference";
+    };
+  };
+};
+
 async function getPosts() {
   return client.fetch(`
     *[_type=="post"] | order(publishedAt desc){
@@ -30,6 +55,8 @@ async function getPosts() {
 
 export default async function BlogPage() {
   const posts = await getPosts();
+
+  console.log("postsss",posts);
 
 
   if (!posts.length) {
@@ -132,7 +159,7 @@ export default async function BlogPage() {
 
           {remainingPosts.length > 0 && (
             <div className="mt-20 grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-              {remainingPosts.map((post, i: number) => (
+              {remainingPosts.map((post: Post, i: number) => (
                 <Reveal key={post._id} delay={i * 0.05}>
                   <Link
                     href={`/blog/${post.slug}`}

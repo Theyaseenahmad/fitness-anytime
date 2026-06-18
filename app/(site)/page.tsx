@@ -238,15 +238,25 @@ export default function Page() {
                 {[
                   { icon: Phone, label: "Telephone", value: "+91 78984 18925", href: "tel:+91 7898418925" },
                   { icon: Mail, label: "Email", value: "chambers@Hisham.in", href: "mailto:chambers@Hisham.in" },
-                  { icon: MapPin, label: "Chambers", value: "High Courts,Jabalpur" },
+                  { icon: MapPin, label: "Chambers", value: "Chamber No. 412, Hazari Courts, Delhi 110054" },
                 ].map((c) => (
-                  <a key={c.label} href={c.href} className="flex gap-4 group">
+                  <a
+                    key={c.label}
+                    href={c.href}
+                    className="flex gap-4 group min-w-0"
+                  >
                     <div className="w-11 h-11 border border-border group-hover:border-gold flex items-center justify-center shrink-0 transition-colors">
                       <c.icon size={16} className="text-gold" />
                     </div>
+
                     <div className="min-w-0">
-                      <div className="text-[0.65rem] tracking-[0.22em] uppercase text-muted-foreground">{c.label}</div>
-                      <div className="text-base text-foreground/90 group-hover:text-gold transition-colors truncate">{c.value}</div>
+                      <div className="text-[0.65rem] tracking-[0.22em] uppercase text-muted-foreground">
+                        {c.label}
+                      </div>
+
+                      <div className="text-base text-foreground/90 group-hover:text-gold transition-colors break-words">
+                        {c.value}
+                      </div>
                     </div>
                   </a>
                 ))}

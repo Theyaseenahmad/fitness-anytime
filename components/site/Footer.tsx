@@ -39,7 +39,6 @@ export default function Footer() {
               {[
                 { to: "/about", label: "About" },
                 { to: "/practice-areas", label: "Practice Areas" },
-                { to: "/team", label: "The Advocate" },
                 { to: "/blog", label: "Journal" },
                 { to: "/contact", label: "Contact" },
               ].map((l) => (
@@ -57,7 +56,7 @@ export default function Footer() {
             <ul className="space-y-4 text-sm text-foreground/80">
               <li className="flex gap-3">
                 <MapPin size={16} className="text-gold mt-0.5 shrink-0" />
-                <span>High Courts, Jabalpur 482001</span>
+                <span>Chamber No. 412, Hazari Courts, Delhi 110054</span>
               </li>
               <li className="flex gap-3">
                 <Phone size={16} className="text-gold mt-0.5 shrink-0" />

@@ -82,7 +82,7 @@ export default function ContactPage() {
                 label: "Chambers",
                 value: (
                   <>
-                    Chamber No. 412, Tis Hazari Courts Complex,
+                    Chamber No. 412, High Court,
                     <br />
                     New Delhi 110054
                   </>

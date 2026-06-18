@@ -57,7 +57,7 @@ export default function Footer() {
             <ul className="space-y-4 text-sm text-foreground/80">
               <li className="flex gap-3">
                 <MapPin size={16} className="text-gold mt-0.5 shrink-0" />
-                <span>Chamber No. 412,  Hazari Courts, Jabalpur 482001</span>
+                <span>High Courts, Jabalpur 482001</span>
               </li>
               <li className="flex gap-3">
                 <Phone size={16} className="text-gold mt-0.5 shrink-0" />

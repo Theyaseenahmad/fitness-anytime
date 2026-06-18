@@ -238,7 +238,7 @@ export default function Page() {
                 {[
                   { icon: Phone, label: "Telephone", value: "+91 78984 18925", href: "tel:+91 7898418925" },
                   { icon: Mail, label: "Email", value: "chambers@Hisham.in", href: "mailto:chambers@Hisham.in" },
-                  { icon: MapPin, label: "Chambers", value: "Chamber 412,  Hazari Courts,Jabalpur" },
+                  { icon: MapPin, label: "Chambers", value: "High Courts,Jabalpur" },
                 ].map((c) => (
                   <a key={c.label} href={c.href} className="flex gap-4 group">
                     <div className="w-11 h-11 border border-border group-hover:border-gold flex items-center justify-center shrink-0 transition-colors">

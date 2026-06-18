@@ -19,18 +19,6 @@ export default function Footer() {
               A trusted chambers offering counsel of the highest standard in
               litigation, advisory, and dispute resolution across India.
             </p>
-            <div className="flex items-center gap-3 mt-8">
-              {[Globe, Globe, Globe].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-9 h-9 border border-border flex items-center justify-center text-muted-foreground hover:text-gold hover:border-gold transition-colors"
-                  aria-label="Social link"
-                >
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
           </div>
 
           <div className="lg:col-span-3">

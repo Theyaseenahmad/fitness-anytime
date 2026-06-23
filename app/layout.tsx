@@ -17,14 +17,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     "https://hisham-one.vercel.app"
   ),
-  title: "Hisham & Associates — Advocates & Legal Counsel",
+  title: "Fitness Anytime — Advocates & Legal Counsel",
   description:
     "A premier chambers offering trusted legal counsel across litigation, corporate advisory and dispute resolution in India.",
   openGraph: {
-    title: "Hisham & Associates — Advocates & Legal Counsel",
+    title: "Fitness Anytime — Advocates & Legal Counsel",
     description:
       "Trusted legal counsel across litigation, corporate advisory and dispute resolution.",
-    siteName: "Hisham & Associates",
+    siteName: "Fitness Anytime",
     type: "website",
   },
   twitter: {

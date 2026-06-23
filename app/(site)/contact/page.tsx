@@ -1,8 +1,6 @@
 "use client";
-
 import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-
 
 import {
   Phone,
@@ -15,111 +13,107 @@ import PageHero from "@/components/site/PageHero";
 import Reveal from "@/components/site/Reveal";
 
 export default function ContactPage() {
-
   const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        phone: "",
-        area: "",
-        message: "",
-      });
+    name: "",
+    email: "",
+    phone: "",
+    area: "",
+    message: "",
+  });
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  
 
   const onSubmit = async (e: FormEvent) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  try {
-    setLoading(true);
+    try {
+      setLoading(true);
 
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formData),
-    });
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
 
-    const data = await response.json();
+      const data = await response.json();
 
-    if (!response.ok) {
-      throw new Error(data.message || "Something went wrong");
+      if (!response.ok) {
+        throw new Error(data.message || "Something went wrong");
+      }
+
+      setSubmitted(true);
+      setFormData({ name: "", email: "", phone: "", area: "", message: "" });
+    } catch (error) {
+      console.error(error);
+      alert("Failed to submit. Please try again or call us directly.");
+    } finally {
+      setLoading(false);
     }
-
-    setSubmitted(true);
-
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      area: "",
-      message: "",
-    });
-  } catch (error) {
-    console.error(error);
-    alert("Failed to submit enquiry.");
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   return (
     <>
       <PageHero
-        eyebrow="Contact the Chambers"
-        title="Speak with us in confidence."
-        intro="All initial enquiries are reviewed personally and treated with strict discretion. We aim to respond within one business day."
+        eyebrow="Get In Touch"
+        title="Start your fitness journey today."
+        intro="Have a question or ready to book your free trial? Reach out and we'll get back to you within one business day."
       />
 
       <section className="py-24 md:py-32">
         <div className="container-x grid lg:grid-cols-12 gap-14 lg:gap-20">
+          {/* CONTACT INFO */}
           <Reveal className="lg:col-span-5 space-y-10">
             {[
               {
                 icon: MapPin,
-                label: "Chambers",
+                label: "Location",
                 value: (
                   <>
-                    Chamber No. 412, High Court,
+                    2nd Floor, BDS Tower,
                     <br />
-                    New Delhi 110054
+                    Opposite Green Garden Road,
+                    <br />
+                    City Center, Patel Nagar,
+                    <br />
+                    Gwalior, MP 474002
                   </>
                 ),
               },
               {
                 icon: Phone,
-                label: "Telephone",
+                label: "Phone",
                 value: (
-                  <a
-                    href="tel:+917898418925"
-                    className="hover:text-gold transition-colors"
-                  >
-                    +91 78 9841 8925
-                  </a>
-                ),
+                <a
+                  href="tel:+918815468808"
+                  className="hover:text-gold transition-colors"
+                >
+                  +91 88154 68808
+                </a>
+              ),
               },
               {
                 icon: Mail,
                 label: "Email",
                 value: (
                   <a
-                    href="mailto:chambers@HishamLaw.in"
+                    href="mailto:hello@fitnessanytime.in"
                     className="hover:text-gold transition-colors"
                   >
-                    chambers@HishamLaw.in
+                    hello@fitnessanytime.in
                   </a>
                 ),
               },
               {
                 icon: Clock,
-                label: "Consultation Hours",
+                label: "Gym Hours",
                 value: (
                   <>
-                    Monday – Saturday
+                    Open 24 / 7
                     <br />
-                    10:00 — 18:00 IST
+                    <span className="text-sm text-muted-foreground">
+                      Staff on desk: Mon – Sat, 7:00 — 21:00
+                    </span>
                   </>
                 ),
               },
@@ -136,7 +130,6 @@ export default function ContactPage() {
                   <div className="text-[0.65rem] tracking-[0.22em] uppercase text-gold mb-2">
                     {c.label}
                   </div>
-
                   <div className="text-base text-foreground/90 leading-relaxed">
                     {c.value}
                   </div>
@@ -144,74 +137,62 @@ export default function ContactPage() {
               </div>
             ))}
 
+            
             <a
-              href="https://wa.me/917898418925"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-outline btn-outline-hover w-full sm:w-auto"
-            >
-              Message on WhatsApp
-              <ArrowRight size={14} />
-            </a>
+            href="https://wa.me/918815468808"
+            target="_blank"
+            rel="noreferrer"
+            className="btn-outline btn-outline-hover w-full sm:w-auto"
+          >
+            Message on WhatsApp
+            <ArrowRight size={14} />
+          </a>
+              
           </Reveal>
 
+          {/* FORM */}
           <Reveal className="lg:col-span-7" delay={0.1}>
             <div className="border border-border p-8 md:p-12 bg-card/40">
-              <div className="eyebrow mb-3">
-                Request a Consultation
-              </div>
+              <div className="eyebrow mb-3">Book a Free Trial</div>
 
               <h2 className="text-3xl md:text-4xl mb-10 leading-tight">
-                Tell us about your matter.
+                Tell us about your goals.
               </h2>
 
               {submitted ? (
                 <div className="py-12 text-center">
-                  <div className="font-serif text-5xl text-gold mb-4">
-                    ✓
-                  </div>
-
-                  <h3 className="text-2xl mb-3">
-                    Thank you
-                  </h3>
-
+                  <div className="font-serif text-5xl text-gold mb-4">✓</div>
+                  <h3 className="text-2xl mb-3">You are all set!</h3>
                   <p className="text-muted-foreground max-w-md mx-auto">
-                    Your enquiry has been received. A member of the
-                    chambers will be in touch within one business day.
+                    We have received your enquiry and will be in touch within one
+                    business day to confirm your free trial session.
                   </p>
                 </div>
               ) : (
-                <form
-                  onSubmit={onSubmit}
-                  className="space-y-6"
-                >
+                <form onSubmit={onSubmit} className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-6">
                     <Field label="Full Name" required>
                       <input
                         required
                         type="text"
                         className={inputCls}
+                        placeholder="Rahul Sharma"
                         value={formData.name}
                         onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            name: e.target.value,
-                          })
+                          setFormData({ ...formData, name: e.target.value })
                         }
                       />
                     </Field>
 
                     <Field label="Phone" required>
-                     <input
+                      <input
                         required
                         type="tel"
                         className={inputCls}
+                        placeholder="+91 98765 43210"
                         value={formData.phone}
                         onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            phone: e.target.value,
-                          })
+                          setFormData({ ...formData, phone: e.target.value })
                         }
                       />
                     </Field>
@@ -219,41 +200,35 @@ export default function ContactPage() {
 
                   <Field label="Email" required>
                     <input
-                        required
-                        type="email"
-                        className={inputCls}
-                        value={formData.email}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            email: e.target.value,
-                          })
-                        }
-                      />
+                      required
+                      type="email"
+                      className={inputCls}
+                      placeholder="rahul@email.com"
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
+                    />
                   </Field>
 
-                  <Field label="Area of Concern">
-                   <select
-                      className="w-full btn-gold btn-gold-hover border-0 border-b border-border focus:border-gold outline-none py-3 text-sm text-foreground placeholder:text-muted-foreground transition-colors"
+                  <Field label="I'm Interested In">
+                    <select
+                      className="w-full bg-transparent border-0 border-b border-border focus:border-gold outline-none py-3 text-sm text-foreground transition-colors"
                       value={formData.area}
                       onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          area: e.target.value,
-                        })
+                        setFormData({ ...formData, area: e.target.value })
                       }
                     >
                       <option value="" disabled>
-                        Select a practice area
+                        Select a programme
                       </option>
-
                       {[
-                        "Criminal Law",
-                        "Civil Litigation",
-                        "Family Law",
-                        "Property Disputes",
-                        "Corporate Law",
-                        "Consumer Matters",
+                        "Strength Training",
+                        "HIIT & Cardio",
+                        "Group Classes",
+                        "Personal Training",
+                        "Nutrition Coaching",
+                        "General Membership",
                         "Other",
                       ].map((option) => (
                         <option key={option} value={option}>
@@ -263,23 +238,16 @@ export default function ContactPage() {
                     </select>
                   </Field>
 
-                  <Field
-                    label="Brief Description"
-                    required
-                  >
+                  <Field label="Anything Else?">
                     <textarea
-                        required
-                        rows={5}
-                        className={inputCls}
-                        placeholder="Please share the nature of your matter in confidence."
-                        value={formData.message}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            message: e.target.value,
-                          })
-                        }
-                      />
+                      rows={4}
+                      className={inputCls}
+                      placeholder="Tell us your current fitness level, goals, or any questions."
+                      value={formData.message}
+                      onChange={(e) =>
+                        setFormData({ ...formData, message: e.target.value })
+                      }
+                    />
                   </Field>
 
                   <button
@@ -287,16 +255,14 @@ export default function ContactPage() {
                     disabled={loading}
                     className="btn-gold btn-gold-hover disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    {loading ? "Submitting..." : "Submit Enquiry"}
-
+                    {loading ? "Submitting..." : "Book Free Trial"}
                     {!loading && <ArrowRight size={14} />}
                   </button>
 
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Submission of this form does not establish
-                    an advocate-client relationship. All
-                    information shared is treated as strictly
-                    confidential.
+                    Your free trial includes a full gym tour, a fitness
+                    assessment, and a session with one of our coaches — no
+                    commitment required.
                   </p>
                 </form>
               )}
@@ -324,11 +290,8 @@ function Field({
     <label className="block">
       <span className="block text-[0.65rem] tracking-[0.22em] uppercase text-muted-foreground mb-2">
         {label}
-        {required && (
-          <span className="text-gold ml-1">*</span>
-        )}
+        {required && <span className="text-gold ml-1">*</span>}
       </span>
-
       {children}
     </label>
   );

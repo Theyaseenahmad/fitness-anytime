@@ -1,61 +1,121 @@
-
 import Link from "next/link";
-import { ArrowRight, Shield, Scale, Users, Gavel, Building2, FileCheck, Phone, Mail, MapPin } from "lucide-react";
-import portraitImg from "@/assets/advocate-portrait.png";
-import scalesImg from "@/assets/scales.png";
-import HishamImg from "@/assets/Hisham.png";
+import {
+  ArrowRight,
+  Dumbbell,
+  Clock,
+  Users,
+  Zap,
+  Heart,
+  Star,
+  Phone,
+  Mail,
+  MapPin,
+} from "lucide-react";
+// import AuthorImg from "@/assets/author.webp";
+// import gymBgImg from "@/assets/gym-bg.png";
+import AuthorImg from "@/assets/author.webp";
 import type { Metadata } from "next";
 import Reveal from "@/components/site/Reveal";
 import SectionHeading from "@/components/site/SectionHeading";
 import HomePageSection from "@/components/site/HomePageSection";
 import Image from "next/image";
-
+import grid1 from "@/assets/grid1.webp";
+import grid2 from "@/assets/grid2.webp";
+import grid3 from "@/assets/grid3.webp";
+import grid4 from "@/assets/grid4.webp";
+import grid5 from "@/assets/grid5.webp";
+import grid6 from "@/assets/grid6.webp";
 export const metadata: Metadata = {
-  title: "Hisham & Associates — Advocates & Legal Counsel in Jabalpur/Delhi",
+  title: "Fitness Anytime — 24/7 Gym & Personal Training",
   description:
-    "Trusted Delhi-based chambers offering distinguished legal counsel in litigation, corporate advisory, family and property law.",
+    "A results-driven gym open 24/7. Expert coaching, premium equipment, and a community that keeps you coming back.",
 };
 
-const practiceAreas = [
-  { icon: Gavel, title: "Criminal Law", desc: "Bail, trials, and white-collar defence across trial and appellate courts." },
-  { icon: Scale, title: "Civil Litigation", desc: "Commercial suits, recoveries and injunctions before High Courts." },
-  { icon: Users, title: "Family Law", desc: "Matrimonial, custody, succession and mediation with discretion." },
-  { icon: Building2, title: "Property Disputes", desc: "Title, partition, tenancy and real estate transactional advisory." },
-  { icon: FileCheck, title: "Corporate Law", desc: "Contracts, compliance, MSME and shareholder disputes." },
-  { icon: Shield, title: "Consumer Matters", desc: "Representation before consumer fora at district, state and national levels." },
+const programs = [
+  {
+    icon: Dumbbell,
+    title: "Strength Training",
+    desc: "Progressive overload programming, free weights, and machines for every level.",
+  },
+  {
+    icon: Zap,
+    title: "HIIT & Cardio",
+    desc: "High-intensity interval sessions and cardio zones built for fat loss and endurance.",
+  },
+  {
+    icon: Heart,
+    title: "Group Classes",
+    desc: "Yoga, spin, bootcamp and more — over 20 classes weekly led by certified coaches.",
+  },
+  {
+    icon: Users,
+    title: "Personal Training",
+    desc: "One-on-one sessions with dedicated trainers who tailor every session to your goals.",
+  },
+  {
+    icon: Clock,
+    title: "24/7 Open Access",
+    desc: "Train at 2 AM or 2 PM — secure keycard access means we're never closed.",
+  },
+  {
+    icon: Star,
+    title: "Nutrition Coaching",
+    desc: "Practical guidance on fuelling your training without fad diets or confusion.",
+  },
 ];
 
 const stats = [
-  { value: "5+", label: "Years of Practice" },
-  { value: "120+", label: "Matters Handled" },
-  { value: "06", label: "Practice Verticals" },
-  { value: "98%", label: "Client Retention" },
+  { value: "24/7", label: "Gym Access" },
+  { value: "200+", label: "Active Members" },
+  { value: "20+", label: "Weekly Classes" },
+  { value: "4.9★", label: "Member Rating" },
 ];
 
 const why = [
-  { title: "Decades of Experience", desc: "Seasoned representation built on years before trial and appellate forums." },
-  { title: "Absolute Confidentiality", desc: "Privileged communication safeguarded with institutional discipline." },
-  { title: "Personalised Attention", desc: "Every brief is led personally — not handed to juniors or interns." },
-  { title: "Transparent Communication", desc: "Clear advice on merits, costs, timelines and probable outcomes." },
-  { title: "Proven Track Record", desc: "A consistent record of favourable orders and amicable resolutions." },
-  { title: "Multi-Forum Presence", desc: "Regular appearances across district courts, High Courts and tribunals." },
+  {
+    title: "Premium Equipment",
+    image: grid1,
+  },
+  {
+    title: "Certified Coaches",
+    image: grid2,
+  },
+  {
+    title: "No Lock-In Contracts",
+    image: grid3,
+  },
+  {
+    title: "Real Community",
+    image: grid4,
+  },
+  {
+    title: "Proven Results",
+    image: grid5,
+  },
+  {
+    title: "Clean Facilities",
+    image: grid6,
+  },
 ];
 
 const testimonials = [
   {
-    quote: "Their counsel during a complex commercial dispute was measured, strategic, and decisive. We were guided with both clarity and conviction.",
+    quote:
+      "I've tried four gyms in this city. Fitness Anytime is the only one that actually made me look forward to showing up. The coaches make all the difference.",
     name: "Aarav Mehta",
-    role: "Managing Director, Verthen Industries",
+    role: "Member since 2022",
   },
   {
-    quote: "What set the chambers apart was the genuine care and discretion shown throughout a sensitive matrimonial matter. We felt protected at every step.",
+    quote:
+      "The 24/7 access was what sold me initially, but it's the community and the programming that kept me. Down 14 kg in seven months.",
     name: "Ishita Banerjee",
-    role: "Private Client",
+    role: "Member since 2023",
   },
   {
-    quote: "Sharp, prepared, and unwavering in court. Few advocates combine rigour and humanity the way this firm does.",
+    quote:
+      "As someone returning after injury, I needed a coach who listened. The personal training here is genuinely world-class.",
     name: "Vikram Sethi",
-    role: "Partner, Sethi & Khan LLP",
+    role: "Member since 2021",
   },
 ];
 
@@ -63,39 +123,37 @@ export default function Page() {
   return (
     <>
       {/* HERO */}
-      <HomePageSection></HomePageSection>
-      
+      <HomePageSection />
 
-      {/* TRUST / STATS */}
+      {/* STATS STRIP */}
       <section className="border-y border-border bg-card/40">
-  <div className="container-x py-16 md:py-20">
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
-      {stats.map((s, i) => (
-        <Reveal key={s.label} delay={i * 0.05}>
-          <div className="flex flex-col items-center text-center">
-            <div className="font-serif text-5xl md:text-6xl text-gold leading-none">
-              {s.value}
-            </div>
-
-            <div className="mt-3 text-[0.7rem] tracking-[0.22em] uppercase text-muted-foreground">
-              {s.label}
-            </div>
+        <div className="container-x py-16 md:py-20">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
+            {stats.map((s, i) => (
+              <Reveal key={s.label} delay={i * 0.05}>
+                <div className="flex flex-col items-center text-center">
+                  <div className="font-serif text-5xl md:text-6xl text-gold leading-none">
+                    {s.value}
+                  </div>
+                  <div className="mt-3 text-[0.7rem] tracking-[0.22em] uppercase text-muted-foreground">
+                    {s.label}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
           </div>
-        </Reveal>
-      ))}
-    </div>
-  </div>
-</section>
+        </div>
+      </section>
 
-      {/* ABOUT PREVIEW */}
+      {/* ABOUT / HEAD TRAINER PREVIEW */}
       <section className="py-24 md:py-36">
         <div className="container-x grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
           <Reveal className="lg:col-span-5 order-2 lg:order-1">
             <div className="relative">
               <div className="absolute -inset-4 border border-gold/40 -z-10" />
               <Image
-                src={HishamImg}
-                alt="Advocate Hisham in formal court attire"
+                src={AuthorImg}
+                alt="Head coach at Fitness Anytime"
                 width={1024}
                 height={1024}
                 loading="lazy"
@@ -106,53 +164,115 @@ export default function Page() {
 
           <div className="lg:col-span-7 order-1 lg:order-2">
             <SectionHeading
-              eyebrow="The Advocate"
-              title={<>A practice rooted in <span className="italic text-gold">principle</span> and precision.</>}
-              intro="Founded by Advocate Hisham Siddiqui, the chambers has earned its reputation through measured advocacy, deep preparation, and an enduring commitment to its clients. From private disputes to enterprise litigation, every matter receives the attention it deserves."
+              eyebrow="Meet Your Coach"
+              title={
+                <>
+                  Training built around{" "}
+                  <span className="italic text-gold">you, not a template.</span>
+                </>
+              }
+              intro="Our head coach brings over a decade of competitive fitness and personal training experience. Every programme is designed from the ground up around your body, your goals, and your schedule."
             />
+
             <Reveal delay={0.15}>
               <div className="mt-10 grid sm:grid-cols-2 gap-6 max-w-xl">
                 {[
-                  { label: "Bar Admission", value: "Bar Council of Delhi, 2024" },
-                  { label: "Education", value: "LL.B., Faculty of Law, Rani Durgavati, Jabalpur" },
-                  { label: "Practice Forums", value: "Delhi HC · Jabalpur HC" },
+                  { label: "Certification", value: "NSCA-CSCS, Level 2 PT" },
+                  { label: "Speciality", value: "Strength, Hypertrophy & Rehab" },
+                  { label: "Experience", value: "10+ years coaching" },
                   { label: "Languages", value: "English · Hindi" },
                 ].map((m) => (
                   <div key={m.label}>
-                    <div className="text-[0.65rem] tracking-[0.22em] uppercase text-gold mb-1.5">{m.label}</div>
+                    <div className="text-[0.65rem] tracking-[0.22em] uppercase text-gold mb-1.5">
+                      {m.label}
+                    </div>
                     <div className="text-sm text-foreground/85">{m.value}</div>
                   </div>
                 ))}
               </div>
             </Reveal>
+
             <Reveal delay={0.2}>
-              <Link href="/about" className="mt-10 inline-flex items-center gap-3 text-sm tracking-[0.18em] uppercase text-gold hover:gap-5 transition-all">
-                Read the Full Profile <ArrowRight size={14} />
+              <Link
+                href="/about"
+                className="mt-10 inline-flex items-center gap-3 text-sm tracking-[0.18em] uppercase text-gold hover:gap-5 transition-all"
+              >
+                Meet the Full Team <ArrowRight size={14} />
               </Link>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* PRACTICE AREAS */}
+      {/* WHY CHOOSE */}
+      <section className="py-24 md:py-32">
+  <div className="container-x">
+    <SectionHeading
+      eyebrow="Why Fitness Anytime"
+      title={
+        <>
+          Six reasons members{" "}
+          <span className="italic text-gold">never leave.</span>
+        </>
+      }
+    />
+    <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {why.map((w, i) => (
+        <Reveal key={w.title} delay={i * 0.04}>
+          <div className="group">
+            {/* Image */}
+            <div className="relative overflow-hidden aspect-[4/3]">
+              <Image
+                src={w.image}
+                alt={w.title}
+                className="w-full h-full object-cover grayscale-[20%] group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+            </div>
+
+            {/* Caption */}
+            <div className="pt-4 border-t border-gold/30 mt-4">
+              <p className="text-sm tracking-[0.15em] uppercase text-foreground/80">
+                {w.title}
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+
+
+      {/* PROGRAMMES */}
       <section className="py-24 md:py-32 border-t border-border bg-card/30">
         <div className="container-x">
           <SectionHeading
-            eyebrow="Practice Areas"
-            title={<>Counsel across six <span className="italic text-gold">core verticals</span>.</>}
-            intro="Each vertical is led with specialised understanding — from courtroom strategy to long-horizon advisory."
+            eyebrow="What We Offer"
+            title={
+              <>
+                Six ways to reach your{" "}
+                <span className="italic text-gold">best shape.</span>
+              </>
+            }
+            intro="Whether you're a first-timer or a seasoned athlete, every programme is designed to move you forward."
           />
           <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
-            {practiceAreas.map((p, i) => (
+            {programs.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.04}>
                 <Link
-                  href="/practice-areas"
+                  href="/programs"
                   className="group relative block bg-background p-10 h-full hover:bg-card transition-colors duration-500"
                 >
                   <p.icon size={28} className="text-gold mb-8" strokeWidth={1.2} />
                   <h3 className="text-2xl mb-3">{p.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
-                  <ArrowRight size={16} className="mt-8 text-gold opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {p.desc}
+                  </p>
+                  <ArrowRight
+                    size={16}
+                    className="mt-8 text-gold opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all"
+                  />
                 </Link>
               </Reveal>
             ))}
@@ -160,51 +280,35 @@ export default function Page() {
         </div>
       </section>
 
-      {/* WHY CHOOSE */}
-      <section className="py-24 md:py-36 relative overflow-hidden">
-        <div
-          className="absolute right-0 top-0 w-1/2 h-full opacity-20 hidden lg:block"
-          style={{ backgroundImage: `url(${scalesImg})`, backgroundSize: "cover", backgroundPosition: "center" }}
-        />
-        <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-transparent to-background hidden lg:block" />
-        <div className="container-x relative">
-          <SectionHeading
-            eyebrow="Why Choose Our Chambers"
-            title={<>Six convictions that define <span className="italic text-gold">our practice</span>.</>}
-          />
-          <div className="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-12 max-w-5xl">
-            {why.map((w, i) => (
-              <Reveal key={w.title} delay={i * 0.04}>
-                <div className="border-t border-gold/40 pt-6">
-                  <div className="font-serif text-gold text-sm mb-3">{String(i + 1).padStart(2, "0")}</div>
-                  <h3 className="text-xl mb-3">{w.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{w.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      
       {/* TESTIMONIALS */}
       <section className="py-24 md:py-32 border-t border-border bg-card/40">
         <div className="container-x">
           <SectionHeading
-            eyebrow="In Their Words"
-            title={<>Trusted by those we have <span className="italic text-gold">represented</span>.</>}
+            eyebrow="Member Stories"
+            title={
+              <>
+                Real people,{" "}
+                <span className="italic text-gold">real results.</span>
+              </>
+            }
             align="center"
           />
           <div className="mt-16 grid md:grid-cols-3 gap-px bg-border">
             {testimonials.map((t, i) => (
               <Reveal key={t.name} delay={i * 0.06}>
                 <figure className="bg-background p-10 h-full flex flex-col">
-                  <div className="font-serif text-5xl text-gold leading-none mb-4">“</div>
+                  <div className="font-serif text-5xl text-gold leading-none mb-4">
+                    "
+                  </div>
                   <blockquote className="text-base leading-relaxed text-foreground/90 flex-1">
                     {t.quote}
                   </blockquote>
                   <figcaption className="mt-8 pt-6 border-t border-border">
                     <div className="font-serif text-lg">{t.name}</div>
-                    <div className="text-[0.7rem] tracking-[0.2em] uppercase text-muted-foreground mt-1">{t.role}</div>
+                    <div className="text-[0.7rem] tracking-[0.2em] uppercase text-muted-foreground mt-1">
+                      {t.role}
+                    </div>
                   </figcaption>
                 </figure>
               </Reveal>
@@ -213,7 +317,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* CONTACT CTA */}
+      {/* CTA */}
       <section className="py-24 md:py-32">
         <div className="container-x">
           <div className="border border-border p-10 md:p-16 lg:p-20 relative overflow-hidden">
@@ -221,24 +325,42 @@ export default function Page() {
             <div className="relative grid lg:grid-cols-2 gap-12 items-center">
               <div>
                 <div className="eyebrow mb-5 flex items-center gap-3">
-                  <span className="gold-rule" /> Engage the Chambers
+                  <span className="gold-rule" /> Start Today
                 </div>
                 <h2 className="text-4xl md:text-5xl lg:text-6xl leading-[1.05]">
-                  Discuss your matter in <span className="italic text-gold">confidence.</span>
+                  Your first session is on{" "}
+                  <span className="italic text-gold">us.</span>
                 </h2>
                 <p className="mt-6 text-muted-foreground max-w-md">
-                  Initial consultations are scheduled by appointment and remain
-                  strictly privileged.
+                  Book a free trial session and see the gym, meet a coach, and
+                  decide with zero pressure.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <Link href="/contact" className="btn-gold btn-gold-hover">Book Consultation</Link>
+                  <Link href="/contact" className="btn-gold btn-gold-hover">
+                    Book Free Trial
+                  </Link>
                 </div>
               </div>
               <div className="grid gap-5 lg:pl-10 lg:border-l border-border">
                 {[
-                  { icon: Phone, label: "Telephone", value: "+91 78984 18925", href: "tel:+91 7898418925" },
-                  { icon: Mail, label: "Email", value: "chambers@Hisham.in", href: "mailto:chambers@Hisham.in" },
-                  { icon: MapPin, label: "Chambers", value: "Chamber No. 412, Hazari Courts, Delhi 110054" },
+                  {
+                    icon: Phone,
+                    label: "Call Us",
+                    value: "+91 88154 68808",
+                    href: "tel:+918815468808",
+                  },
+                  {
+                    icon: Mail,
+                    label: "Email",
+                    value: "hello@fitnessanytime.in",
+                    href: "mailto:hello@fitnessanytime.in",
+                  },
+                  {
+                    icon: MapPin,
+                    label: "Location",
+                    value: "2nd, floor, Bds tower, opposite Green Garden Road, City Center, Patel Nagar, Gwalior, Madhya Pradesh 474002, India",
+                    href: undefined,
+                  },
                 ].map((c) => (
                   <a
                     key={c.label}
@@ -248,12 +370,10 @@ export default function Page() {
                     <div className="w-11 h-11 border border-border group-hover:border-gold flex items-center justify-center shrink-0 transition-colors">
                       <c.icon size={16} className="text-gold" />
                     </div>
-
                     <div className="min-w-0">
                       <div className="text-[0.65rem] tracking-[0.22em] uppercase text-muted-foreground">
                         {c.label}
                       </div>
-
                       <div className="text-base text-foreground/90 group-hover:text-gold transition-colors break-words">
                         {c.value}
                       </div>

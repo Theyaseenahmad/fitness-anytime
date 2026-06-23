@@ -3,13 +3,15 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
+import logo from "@/assets/logo.png";
 
 const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/practice-areas", label: "Practice Areas" },
+  { to: "/facilities", label: "Facilities" },
   // { to: "/team", label: "Advocate" },
-  { to: "/blog", label: "Blog" },
+  // { to: "#", label: "Blog" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -44,12 +46,18 @@ export default function Header() {
     >
       <div className="container-x flex items-center justify-between h-20">
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 border border-gold flex items-center justify-center">
-            <span className="font-serif text-gold text-lg leading-none">HS</span>
-          </div>
+          <div className="w-10 h-10 overflow-hidden rounded-sm border border-gold bg-white flex items-center justify-center">
+              <Image
+                src={logo}
+                alt="Fitness Anytime Logo"
+                width={40}
+                height={40}
+                className="object-cover"
+              />
+            </div>
           <div className="leading-tight">
-            <div className="font-serif text-lg tracking-wide">Hisham &amp; Associates</div>
-            <div className="text-[0.6rem] tracking-[0.3em] uppercase text-muted-foreground">Advocates · Est. 2024</div>
+            <div className="font-serif text-lg tracking-wide">Fitness Anytime</div>
+            <div className="text-[0.6rem] tracking-[0.3em] uppercase text-muted-foreground">Gym · Est. 2020</div>
           </div>
         </Link>
 
@@ -75,7 +83,7 @@ export default function Header() {
 
         <div className="hidden lg:block">
           <Link href="/contact" className="btn-gold btn-gold-hover">
-            Book Consultation
+            Book Membership
           </Link>
         </div>
 
@@ -111,7 +119,7 @@ export default function Header() {
               );
             })}
             <Link href="/contact" onClick={() => setOpen(false)} className="btn-gold btn-gold-hover mt-4 self-start">
-              Book Consultation
+              Book Membership
             </Link>
           </div>
         </div>
